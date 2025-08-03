@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<!DOCTYPE package-info SYSTEM "https://www.simplemachines.org/xml/package-info">
+
+<!--
+/**
+ * SMF2Donations
+ * A comprehensive donation management system for SMF 2.1.6+
+ * 
+ * @package SMF2Donations
+ * @version 1.0.0
+ * @author SMF2Donations Team
+ * @copyright 2025
+ * @license BSD 3-Clause
+ *
+ * SMF2Donations - Package Information
+ */
+-->
+
+<package-info xmlns="https://www.simplemachines.org/xml/package-info" xmlns:smf="https://www.simplemachines.org/">
+    <id>SMF2Donations</id>
+    <name>SMF2Donations</name>
+    <version>1.0.0</version>
+    <type>modification</type>
+    
+    <install for="2.1 - 2.1.99">
+        <readme parsebbc="true">README.md</readme>
+        
+        <!-- Database Changes -->
+        <file name="SMF2Donations.install.php" />
+        
+        <!-- File Operations -->
+        <require-file name="Sources/SMF2Donations.php" destination="$sourcedir/SMF2Donations.php" />
+        <require-file name="Themes/default/languages/SMF2Donations.english.php" destination="$themedir/languages/SMF2Donations.english.php" />
+        <require-file name="Themes/default/SMF2Donations.template.php" destination="$themedir/SMF2Donations.template.php" />
+        <require-file name="Themes/default/SMF2DonationsAdmin.template.php" destination="$themedir/SMF2DonationsAdmin.template.php" />
+        <require-file name="Themes/default/css/SMF2Donations.css" destination="$themedir/css/SMF2Donations.css" />
+        <require-file name="Themes/default/scripts/SMF2Donations.js" destination="$themedir/scripts/SMF2Donations.js" />
+        
+        <!-- Hook Integrations -->
+        <hook hook="integrate_actions" function="SMF2Donations::addActions" file="$sourcedir/SMF2Donations.php" />
+        <hook hook="integrate_admin_areas" function="SMF2Donations::addAdminAreas" file="$sourcedir/SMF2Donations.php" />
+        <hook hook="integrate_load_permissions" function="SMF2Donations::addPermissions" file="$sourcedir/SMF2Donations.php" />
+        <hook hook="integrate_menu_buttons" function="SMF2Donations::addMenuButton" file="$sourcedir/SMF2Donations.php" />
+        <hook hook="integrate_load_theme" function="SMF2Donations::loadTheme" file="$sourcedir/SMF2Donations.php" />
+        
+        <!-- Settings -->
+        <modification>
+            <file name="$sourcedir/ManageSettings.php">
+                <operation>
+                    <search position="before"><![CDATA[
+    // This is here for the convenience of mods that want to store global permissions.
+]]></search>
+                    <add><![CDATA[
+    // SMF2Donations default settings
+    updateSettings(array(
+        'smf2donations_enable' => '1',
+        'smf2donations_paypal_email' => '',
+        'smf2donations_currencies' => 'USD,EUR,GBP,CAD',
+        'smf2donations_amounts' => '5,10,20,50,100',
+        'smf2donations_default_amount' => '10',
+        'smf2donations_default_currency' => 'USD',
+        'smf2donations_monthly_goal' => '500',
+        'smf2donations_base_currency' => 'USD',
+        'smf2donations_donor_group' => '0',
+        'smf2donations_thank_you_pm' => '1',
+        'smf2donations_show_ticker' => '1',
+        'smf2donations_show_progress' => '1',
+        'smf2donations_logo_url' => '',
+    ));
+]]></add>
+                </operation>
+            </file>
+        </modification>
+    </install>
+    
+    <uninstall for="2.1 - 2.1.99">
+        <!-- Remove Database -->
+        <file name="SMF2Donations.uninstall.php" />
+        
+        <!-- Remove Hook Integrations -->
+        <hook hook="integrate_actions" function="SMF2Donations::addActions" file="$sourcedir/SMF2Donations.php" reverse="true" />
+        <hook hook="integrate_admin_areas" function="SMF2Donations::addAdminAreas" file="$sourcedir/SMF2Donations.php" reverse="true" />
+        <hook hook="integrate_load_permissions" function="SMF2Donations::addPermissions" file="$sourcedir/SMF2Donations.php" reverse="true" />
+        <hook hook="integrate_menu_buttons" function="SMF2Donations::addMenuButton" file="$sourcedir/SMF2Donations.php" reverse="true" />
+        <hook hook="integrate_load_theme" function="SMF2Donations::loadTheme" file="$sourcedir/SMF2Donations.php" reverse="true" />
+        
+        <!-- Remove Files -->
+        <remove-file name="$sourcedir/SMF2Donations.php" />
+        <remove-file name="$themedir/languages/SMF2Donations.english.php" />
+        <remove-file name="$themedir/SMF2Donations.template.php" />
+        <remove-file name="$themedir/SMF2DonationsAdmin.template.php" />
+        <remove-file name="$themedir/css/SMF2Donations.css" />
+        <remove-file name="$themedir/scripts/SMF2Donations.js" />
+    </uninstall>
+</package-info>
